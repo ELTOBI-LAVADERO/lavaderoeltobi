@@ -339,7 +339,7 @@ footer a{color:var(--amarillo)}
 
   <h2>Cómo atendemos</h2>
   <div class="card info">
-    <div><span class="ic">🕖</span><span><b>Lunes a sábado.</b><br><span class="sub">Mañana desde las 07:00 y tarde desde las 15:00, hasta las 21:00.</span></span></div>
+    <div><span class="ic">🕖</span><span><b>Lunes a viernes de 12:00 a 19:00.</b><br><span class="sub">Sábados todo el día.</span></span></div>
     <div><span class="ic">⏱️</span><span><b>Turnos de 1 hora y media.</b></span></div>
     <div><span class="ic">📍</span><span><b id="dir"></b></span></div>
     <div><span class="ic">🎁</span><span><b>Tu 5° lavado es gratis.</b></span></div>
@@ -380,11 +380,15 @@ import { getFirestore, doc, deleteDoc, collection, onSnapshot, runTransaction, s
 (function(){
 'use strict';
 var CONFIG={
-  whatsapp:'5493462569225',
+  whatsapp:'5493462688044',
   direccion:'Francia 627',
   servicio:'Lavado completo',
   precios:{auto:30000,camioneta:45000,moto:10000},
-  turnos:{manana:['07:00','08:30','10:00'],tarde:['15:00','16:30','18:00','19:30']},
+  turnos:{
+    lunVie:['12:00','13:30','15:00','16:30','18:00'],
+    sabadoManana:['07:00','08:30','10:00','11:30'],
+    sabadoTarde:['13:30','15:00','16:30','18:00','19:30']
+  },
   anticipacionMin:30,
   diasAMostrar:9,
   opiniones:[],
@@ -498,12 +502,15 @@ function paintOp(){
 }
 
 function slotsDe(fecha){
-  var t=todos(),hoy=new Date();
+  var d=parse(fecha);
+  var t=d.getDay()===6
+    ? CONFIG.turnos.sabadoManana.concat(CONFIG.turnos.sabadoTarde)
+    : CONFIG.turnos.lunVie;
+  var hoy=new Date();
   if(fecha!==ymd(hoy))return t;
   var ahora=hoy.getHours()*60+hoy.getMinutes()+CONFIG.anticipacionMin;
   return t.filter(function(x){return mins(x)>=ahora});
 }
-function todos(){return CONFIG.turnos.manana.concat(CONFIG.turnos.tarde)}
 function turnoEn(f,h){
   return reservas.filter(function(r){return r.fecha===f&&r.hora===h})[0]||null;
 }
@@ -591,7 +598,10 @@ function paint(){
           +'</button>';
       }).join('')+'</div>':'';
     };
-    q('horas').innerHTML=bloque('Mañana',CONFIG.turnos.manana)+bloque('Tarde',CONFIG.turnos.tarde);
+    var esSab=parse(st.d).getDay()===6;
+    q('horas').innerHTML=esSab
+      ? bloque('Mañana',CONFIG.turnos.sabadoManana)+bloque('Tarde',CONFIG.turnos.sabadoTarde)
+      : bloque('Horarios disponibles',CONFIG.turnos.lunVie);
     q('leyenda').hidden=false;
   }
 
