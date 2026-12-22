@@ -173,22 +173,169 @@ label.l{display:block;font-weight:700;margin:14px 0 6px}
 .btn-recordar{background:var(--verde);color:#06331a;border:0;border-radius:10px;padding:10px 12px;font:800 13px var(--f-body);cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #189c49}
 .turno-acciones{display:flex;flex-direction:column;gap:6px;flex:none}
 .btn-maps{display:inline-block;margin-left:8px;background:var(--celeste);color:var(--azul-prof);font-size:12px;font-weight:800;padding:3px 9px;border-radius:8px;text-decoration:none;vertical-align:middle}
-/* ... existing code ... -->
-  <h2>Cómo atendemos</h2>
-  <div class="card info">
-    <div><span class="ic">🕖</span><span><b>Lunes a viernes de 12:00 a 19:00.</b><br><span class="sub">Sábados todo el día.</span></span></div>
-    <div><span class="ic">⏱️</span><span><b>Turnos de 1 hora y media.</b></span></div>
-    <div><span class="ic">📍</span><span><b id="dir"></b> <a class="btn-maps" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=Francia+627,+Santa+Isabel,+Santa+Fe" target="_blank" rel="noopener">Ver en mapa</a></span></div>
-    <div><span class="ic">🎁</span><span><b>Tu 5° lavado es gratis.</b></span></div>
-  </div>
-</main>
 
-<footer>
-  Lavadero El Tobi · <a id="wa" href="#" rel="noopener">Escribinos por WhatsApp</a>
-</footer>
+/* Panel Admin */
+.admin-bar{background:#1b0b38;border:2px solid var(--amarillo);border-radius:16px;padding:14px;margin-top:16px}
+.admin-bar b{color:var(--amarillo);font-family:var(--f-display);font-size:13px;letter-spacing:1px;display:block;margin-bottom:6px}
+.btn-admin{display:block;width:100%;border:0;border-radius:10px;padding:11px;font:800 14px var(--f-body);cursor:pointer;margin-top:8px}
+.btn-qr{background:#0284c7;color:#fff;box-shadow:0 3px 0 #0369a1}
+.btn-reset{background:var(--rojo);color:#fff;box-shadow:0 3px 0 #9e1418}
+
+/* Info y footer */
+.info{display:flex;flex-direction:column;gap:12px}
+.info>div{display:flex;align-items:flex-start;gap:12px}
+.info .ic{font-size:22px;width:28px;text-align:center;flex:none}
+footer{text-align:center;font-size:13px;color:var(--txt-suave);margin-top:32px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15)}
+footer a{color:var(--amarillo);font-weight:700;text-decoration:none}
+
+/* Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(3,18,42,.82);display:grid;place-items:center;padding:16px;z-index:999;backdrop-filter:blur(4px)}
+.modal-bg[hidden]{display:none}
+.modal{background:var(--card);border:2px solid var(--celeste);border-radius:20px;padding:20px;width:100%;max-width:380px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.modal h3{margin:0 0 8px;font-family:var(--f-display);font-size:20px;color:#fff}
+.modal p{margin:0 0 14px;font-size:14px;color:var(--txt-suave)}
+.modal-err{background:var(--rojo);color:#fff;font-size:13px;font-weight:700;padding:8px 10px;border-radius:8px;margin-top:10px}
+.modal-btns{display:flex;gap:10px;margin-top:16px}
+.modal-btns button{flex:1;padding:12px;border:0;border-radius:12px;font:800 15px var(--f-body);cursor:pointer}
+.m-no{background:var(--azul-prof);color:#fff}
+.m-si{background:var(--rojo);color:#fff}
+.m-si:disabled{opacity:.6;cursor:not-allowed}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header-top">
+    <div class="mascot-box" aria-hidden="true">
+      <svg viewBox="0 0 180 160" width="100%" height="100%">
+        <g class="anim-car">
+          <ellipse cx="90" cy="128" rx="58" ry="12" fill="rgba(5,41,90,0.45)"/>
+          <path d="M40 105 C40 82, 55 62, 90 62 C125 62, 140 82, 140 105 Z" fill="#e8262b" stroke="#05295a" stroke-width="5"/>
+          <path d="M55 82 C62 68, 118 68, 125 82 Z" fill="#8ee3ff" stroke="#05295a" stroke-width="4"/>
+          <rect x="34" y="98" width="112" height="22" rx="10" fill="#e8262b" stroke="#05295a" stroke-width="5"/>
+          <circle cx="52" cy="108" r="8" fill="#fff9c4" stroke="#05295a" stroke-width="3"/>
+          <circle cx="128" cy="108" r="8" fill="#fff9c4" stroke="#05295a" stroke-width="3"/>
+          <rect x="74" y="106" width="32" height="10" rx="4" fill="#fff" stroke="#05295a" stroke-width="2.5"/>
+          <rect x="44" y="116" width="22" height="16" rx="7" fill="#1e293b" stroke="#05295a" stroke-width="4"/>
+          <rect x="114" y="116" width="22" height="16" rx="7" fill="#1e293b" stroke="#05295a" stroke-width="4"/>
+        </g>
+        <g class="anim-hose">
+          <path d="M10 120 Q20 75 42 68" fill="none" stroke="#f9e11b" stroke-width="7" stroke-linecap="round"/>
+          <path class="anim-water" d="M42 68 Q68 50 96 66" fill="none" stroke="#00e5ff" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g class="anim-sponge">
+          <rect x="118" y="48" width="32" height="22" rx="6" fill="#f9e11b" stroke="#05295a" stroke-width="3.5"/>
+          <circle cx="128" cy="56" r="2.5" fill="#d6a800"/>
+          <circle cx="140" cy="61" r="2.5" fill="#d6a800"/>
+        </g>
+        <circle class="b1" cx="72" cy="60" r="8" fill="#fff" opacity="0.85"/>
+        <circle class="b2" cx="105" cy="52" r="10" fill="#e0f7ff" opacity="0.9"/>
+        <circle class="b3" cx="90" cy="46" r="7" fill="#fff" opacity="0.85"/>
+      </svg>
+    </div>
+
+    <header>
+      <div class="logo">
+        <small>LAVADERO</small>
+        <b id="tituloAdmin" title="Tocar 5 veces para Modo Administrador">EL TOBI</b>
+      </div>
+      <div class="tag">TURNOS ONLINE · AUTOMÁTICOS</div>
+      <div class="promo">🎁 ¡TU 5° LAVADO ES GRATIS!</div>
+    </header>
+  </div>
+
+  <main>
+    <div id="adminBar" class="admin-bar" hidden>
+      <b>🛠️ Modo Administrador (Lavadero El Tobi)</b>
+      <div class="sub">Total de turnos registrados: <strong id="adminCount" style="color:#fff">0</strong></div>
+      <button type="button" class="btn-admin btn-qr" id="btnGenerarQR">🖨️ Generar y Descargar Código QR</button>
+      <button type="button" class="btn-admin btn-reset" id="btnResetAll">🗑️ Borrar TODOS los turnos (Resetear)</button>
+    </div>
+
+    <div id="misBanner" class="mis-banner" hidden>
+      <div class="mis-banner-title">📋 Turnos reservados</div>
+      <div id="misturnos"></div>
+    </div>
+
+    <h2>Precios de lavado</h2>
+    <div class="card" id="precios"></div>
+
+    <h2>Reservá tu turno</h2>
+    <div class="card">
+      <div class="estado">
+        <span id="estadotxt">Conectando agenda…</span>
+        <span class="badge-auto">En vivo</span>
+      </div>
+
+      <div class="step" style="margin-top:0">
+        <div class="lb"><span class="n">1</span> Elegí tu vehículo</div>
+        <div class="grid3" id="veh"></div>
+      </div>
+
+      <div class="step">
+        <div class="lb"><span class="n">2</span> Elegí el día</div>
+        <div class="grid3" id="dias"></div>
+      </div>
+
+      <div class="step">
+        <div class="lb"><span class="n">3</span> Elegí el horario</div>
+        <div id="horas"></div>
+        <div class="leyenda" id="leyenda" hidden>
+          <span><i style="background:var(--azul-prof);border:1px solid var(--celeste)"></i>Disponible</span>
+          <span><i style="background:var(--amarillo)"></i>Elegido</span>
+          <span><i style="background:var(--rojo)"></i>Ocupado</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="lb"><span class="n">4</span> Tus datos</div>
+        <label class="l" for="nom" style="margin-top:6px">Tu nombre y apellido</label>
+        <input id="nom" type="text" placeholder="Ej: Juan Pérez" autocomplete="name">
+        <label class="l" for="tel">Tu WhatsApp</label>
+        <input id="tel" type="tel" inputmode="tel" placeholder="Ej: 3462554433" autocomplete="tel">
+        <label class="l" for="pat">Patente (opcional)</label>
+        <input id="pat" type="text" placeholder="Ej: AB123CD" style="text-transform:uppercase">
+        <input id="web" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
+      </div>
+
+      <div class="resumen" id="resumen"></div>
+      <div class="falta" id="falta"></div>
+      <button type="button" class="go" id="go" disabled>Confirmar turno automáticamente</button>
+      <div class="aviso" id="aviso"></div>
+      <div class="ok" id="ok" hidden></div>
+      <div class="err" id="err" hidden></div>
+    </div>
+
+    <h2>Opiniones de clientes</h2>
+    <div class="card">
+      <div id="oplista"></div>
+      <button type="button" class="go" id="opbtn" style="background:var(--celeste);color:var(--azul-prof);box-shadow:0 4px 0 #0082b8;margin-top:14px">⭐ Dejar mi opinión</button>
+      <div id="opform" hidden style="margin-top:14px;border-top:1px solid rgba(255,255,255,.16);padding-top:14px">
+        <div class="sub" style="text-align:center">¿Qué puntaje nos das?</div>
+        <div class="starsel" id="starsel"></div>
+        <label class="l" for="opnom">Tu nombre (opcional)</label>
+        <input id="opnom" type="text" placeholder="Ej: María">
+        <label class="l" for="opcom">Tu comentario</label>
+        <textarea id="opcom" rows="3" placeholder="Contanos cómo quedó tu vehículo…"></textarea>
+        <label class="chk"><input type="checkbox" id="opok"><span>Autorizo publicar mi opinión en la página.</span></label>
+        <button type="button" class="go" id="opgo" disabled>Enviar opinión por WhatsApp</button>
+      </div>
+    </div>
+
+    <h2>Cómo atendemos</h2>
+    <div class="card info">
+      <div><span class="ic">🕖</span><span><b>Lunes a viernes de 12:00 a 19:00.</b><br><span class="sub">Sábados todo el día.</span></span></div>
+      <div><span class="ic">⏱️</span><span><b>Turnos de 1 hora y media.</b></span></div>
+      <div><span class="ic">📍</span><span><b id="dir"></b> <a class="btn-maps" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=Francia+627,+Santa+Isabel,+Santa+Fe" target="_blank" rel="noopener">Ver en mapa</a></span></div>
+      <div><span class="ic">🎁</span><span><b>Tu 5° lavado es gratis.</b></span></div>
+    </div>
+  </main>
+
+  <footer>
+    Lavadero El Tobi · <a id="wa" href="#" rel="noopener">Escribinos por WhatsApp</a>
+  </footer>
 </div>
 
-<!-- Modal general para código PIN de Admin (180396) o cancelación de turnos -->
+<!-- Modal general para código PIN de Admin (180396), QR o cancelación de turnos -->
 <div class="modal-bg" id="modalCancel" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <h3 id="modalTitle">Cancelar turno</h3>
@@ -200,7 +347,7 @@ label.l{display:block;font-weight:700;margin:14px 0 6px}
     <div id="qrModalContent" hidden style="text-align:center;margin:12px 0">
       <div id="qrImgBox" style="background:#fff;padding:12px;border-radius:12px;display:inline-block;box-shadow:0 4px 12px rgba(0,0,0,0.3)"></div>
       <p style="font-size:13px;color:#fff;margin-top:10px">Escaneá este código o descargalo para imprimir en tus folletos.</p>
-      <a id="downloadQrBtn" class="lnk" style="background:#0284c7;margin-top:10px;text-decoration:none" download="qr_lavadero_el_tobi.png">📥 Descargar imagen QR</a>
+      <a id="downloadQrBtn" class="lnk" style="background:#0284c7;margin-top:10px;text-decoration:none;display:block;color:#fff;padding:12px;border-radius:12px;font-weight:700" download="qr_lavadero_el_tobi.png">📥 Descargar imagen QR</a>
     </div>
     <div class="modal-err" id="modalErr" hidden></div>
     <div class="modal-btns">
@@ -216,6 +363,8 @@ import { getFirestore, doc, deleteDoc, collection, onSnapshot, runTransaction, s
 
 (function(){
 'use strict';
+function q(id){return document.getElementById(id)}
+
 var CONFIG={
   whatsapp:'5493462688044',
   direccion:'Francia 627',
@@ -325,256 +474,17 @@ async function iniciarNube(){
     },function(err){
       console.error('Error sincronizando turnos:',err);
       nubeActiva=false;
-      q('estadotxt').textContent='Agenda local activa';
+      if(err&&err.code==='permission-denied'){
+        q('estadotxt').textContent='Agenda local (revisar reglas de Firebase)';
+      }else{
+        q('estadotxt').textContent='Agenda local activa';
+      }
+      paint();
     });
   }catch(e){
     console.error('Error inicializando nube:',e);
     nubeActiva=false;
     q('estadotxt').textContent='Agenda local activa';
-  }
-}
-
-function estrellas(n){var s='';for(var i=1;i<=5;i++)s+=i<=n?'★':'☆';return s}
-function opinionesValidas(){
-  return (CONFIG.opiniones||[]).filter(function(o){return o&&o.texto&&+o.estrellas>=1}).map(function(o){return {nombre:o.nombre||'Cliente',estrellas:Math.min(5,Math.max(1,Math.round(+o.estrellas))),texto:o.texto}});
-}
-function paintOp(){
-  var L=opinionesValidas(),h='';
-  if(L.length){
-    var avg=L.reduce(function(a,o){return a+o.estrellas},0)/L.length;
-    h+='<div class="rating"><b>'+avg.toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1})+'</b><div><div class="stars" aria-hidden="true">'+estrellas(Math.round(avg))+'</div><div class="sub">'+L.length+(L.length===1?' opinión':' opiniones')+'</div></div></div>';
-    h+=L.map(function(o){return '<div class="rev"><div class="stars" role="img" aria-label="'+o.estrellas+' de 5 estrellas">'+estrellas(o.estrellas)+'</div><q>'+esc(o.texto)+'</q><div class="sub">— '+esc(o.nombre)+'</div></div>'}).join('');
-  }else h='<div class="sub">Todavía no hay opiniones publicadas. ¡Podés ser el primero en dejar la tuya!</div>';
-  q('oplista').innerHTML=h;
-  q('starsel').innerHTML=[1,2,3,4,5].map(function(i){return '<button type="button" data-star="'+i+'" aria-label="'+i+(i===1?' estrella':' estrellas')+'" aria-pressed="'+(rv.stars>=i)+'">★</button>'}).join('');
-  q('opgo').disabled=!(rv.stars>0&&q('opok').checked);
-}
-
-function slotsDe(fecha){
-  var d=parse(fecha);
-  var t=d.getDay()===6
-    ? CONFIG.turnos.sabadoManana.concat(CONFIG.turnos.sabadoTarde)
-    : CONFIG.turnos.lunVie;
-  var hoy=new Date();
-  if(fecha!==ymd(hoy))return t;
-  var ahora=hoy.getHours()*60+hoy.getMinutes()+CONFIG.anticipacionMin;
-  return t.filter(function(x){return mins(x)>=ahora});
-}
-function turnoEn(f,h){
-  return reservas.filter(function(r){return r.fecha===f&&r.hora===h})[0]||null;
-}
-function ocupado(f,h){return !!turnoEn(f,h)}
-function libres(f){return slotsDe(f).filter(function(h){return !ocupado(f,h)})}
-function diasLista(){
-  var out=[],d=new Date();d.setHours(0,0,0,0);
-  for(var i=0;i<45&&out.length<CONFIG.diasAMostrar;i++){
-    var f=ymd(d);
-    if(d.getDay()!==0&&slotsDe(f).length)out.push(f);
-    d.setDate(d.getDate()+1);
-  }
-  return out;
-}
-function etiquetaDia(f){
-  var d=parse(f),hoy=new Date();hoy.setHours(0,0,0,0);
-  var diff=Math.round((d-hoy)/86400000);
-  return diff===0?'Hoy':diff===1?'Mañana':CORTO[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);
-}
-function fechaLarga(f){var d=parse(f);return DIAS[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)}
-
-function renderMisTurnos(){
-  var banner=q('misBanner');
-  var cont=q('misturnos');
-  q('adminCount').textContent=reservas.length;
-
-  var esAdmin=!q('adminBar').hidden;
-  var listaMostrar=esAdmin
-    ? reservas
-    : reservas.filter(function(r){return misIds.indexOf(r.id)>=0});
-
-  if(!listaMostrar.length){
-    banner.hidden=true;
-    return;
-  }
-  banner.hidden=false;
-  var ordenados=listaMostrar.slice().sort(function(a,b){return (a.fecha+a.hora).localeCompare(b.fecha+b.hora)});
-  cont.innerHTML=ordenados.map(function(r){
-    var vObj=VEH.filter(function(x){return x.k===r.vehiculo})[0]||{n:'Vehículo',e:'🚗'};
-    var pinTexto=r.codigoCancelacion?'Código: '+esc(r.codigoCancelacion):'Últ. 4 tel: '+esc(digits(r.telefono).slice(-4));
-    var telCliente=digits(r.telefono);
-    var waCliente=telCliente.indexOf('54')===0?telCliente:('549'+telCliente);
-    var txtRec='Hola '+r.nombre+'! Te recordamos tu turno de lavado en *Lavadero El Tobi* (Francia 627) el *'+fechaLarga(r.fecha)+'* a las *'+r.hora+' hs*. ¡Te esperamos! 🚗💦';
-    var btnRec=esAdmin?'<a class="btn-recordar" href="https://wa.me/'+waCliente+'?text='+encodeURIComponent(txtRec)+'" target="_blank" rel="noopener">📲 Recordar</a>':'';
-    return '<div class="turno-item">'
-      +'<div class="turno-info">'
-      +'<b>'+vObj.e+' '+esc(fechaLarga(r.fecha))+' · '+esc(r.hora)+' hs</b>'
-      +'<span>'+esc(r.nombre)+' · '+vObj.n+(r.patente?' ('+esc(r.patente)+')':'')+'</span>'
-      +'<span class="turno-pin">'+pinTexto+'</span>'
-      +'</div>'
-      +'<div class="turno-acciones">'
-      +btnRec
-      +'<button type="button" class="btn-cancel" data-cancel-id="'+esc(r.id)+'">Cancelar</button>'
-      +'</div>'
-      +'</div>';
-  }).join('');
-}
-
-function paint(){
-  q('precios').innerHTML=VEH.map(function(v){return '<div class="precio"><span class="ic">'+v.e+'</span><span class="nm">'+v.n+'</span><span class="pr">'+fm(CONFIG.precios[v.k])+'</span></div>'}).join('')+'<div class="sub" style="margin-top:6px">Precios por '+CONFIG.servicio.toLowerCase()+'.</div>';
-  q('veh').innerHTML=VEH.map(function(v){return '<button type="button" class="opt" data-v="'+v.k+'" aria-pressed="'+(st.v===v.k)+'"><span class="e">'+v.e+'</span>'+v.n+'<small>'+fm(CONFIG.precios[v.k])+'</small></button>'}).join('');
-
-  var dias=diasLista();
-  if(st.d&&dias.indexOf(st.d)<0){st.d=null;st.h=null}
-  q('dias').innerHTML=dias.map(function(f){
-    var n=libres(f).length,totalDia=slotsDe(f).length,lleno=n===0;
-    return '<button type="button" class="opt" data-d="'+f+'" aria-pressed="'+(st.d===f)+'"'+(lleno?' disabled':'')+'>'
-      +etiquetaDia(f)
-      +'<small>'+(lleno?'Completo':n+' de '+totalDia+' libres')+'</small>'
-      +'</button>';
-  }).join('');
-
-  if(!st.d){
-    q('horas').innerHTML='<div class="sub">Primero elegí el día para ver los horarios disponibles y no disponibles.</div>';
-    q('leyenda').hidden=true;
-  }else{
-    var sl=slotsDe(st.d);
-    if(st.h&&(sl.indexOf(st.h)<0||ocupado(st.d,st.h)))st.h=null;
-    var bloque=function(titulo,arr){
-      var a=arr.filter(function(t){return sl.indexOf(t)>=0});
-      return a.length?'<div class="franja">'+titulo+'</div><div class="grid3">'+a.map(function(t){
-        var oc=ocupado(st.d,t);
-        if(oc){
-          return '<button type="button" class="opt ocupado" data-occ-h="'+t+'" aria-label="'+t+', ocupado, tocar para cancelar">'
-            +'<span>'+t+'</span>'
-            +'<small>Ocupado · Cancelar</small>'
-            +'</button>';
-        }
-        return '<button type="button" class="opt libre" data-h="'+t+'" aria-pressed="'+(st.h===t)+'">'
-          +'<span>'+t+'</span>'
-          +'<small>Disponible</small>'
-          +'</button>';
-      }).join('')+'</div>':'';
-    };
-    var esSab=parse(st.d).getDay()===6;
-    q('horas').innerHTML=esSab
-      ? bloque('Mañana',CONFIG.turnos.sabadoManana)+bloque('Tarde',CONFIG.turnos.sabadoTarde)
-      : bloque('Horarios disponibles',CONFIG.turnos.lunVie);
-    q('leyenda').hidden=false;
-  }
-
-  q('aviso').textContent='Tu turno queda reservado al instante con un código de 4 números por si necesitás cancelarlo.';
-
-  var nom=q('nom').value.trim(),tel=digits(q('tel').value),falta=[];
-  if(!st.v)falta.push('el vehículo');
-  if(!st.d)falta.push('el día');else if(!st.h)falta.push('la hora');
-  if(!nom)falta.push('tu nombre');
-  if(tel.length<8)falta.push('tu WhatsApp');
-
-  q('resumen').innerHTML=(st.v||st.d||st.h)
-    ?'<b>Tu pedido:</b> '+CONFIG.servicio
-      +(st.v?' · '+VEH.filter(function(v){return v.k===st.v})[0].n+' · <b>'+fm(CONFIG.precios[st.v])+'</b>':'')
-      +(st.d?'<br>'+fechaLarga(st.d)+(st.h?' a las <b>'+st.h+' hs</b>':''):'')
-    :'<span class="sub">Elegí las opciones y acá ves tu pedido automático.</span>';
-
-  q('falta').textContent=falta.length?'Falta completar: '+falta.join(', ')+'.':'';
-  q('go').textContent=guardando?'Confirmando turno…':'Confirmar turno automáticamente';
-  q('go').disabled=falta.length>0||guardando;
-  renderMisTurnos();
-}
-
-async function confirmarReservaAutomatica(){
-  q('err').hidden=true;
-  if(q('web').value||guardando)return;
-
-  var nom=q('nom').value.trim();
-  var tel=digits(q('tel').value);
-  var pat=q('pat').value.trim().toUpperCase();
-
-  if(!st.v||!st.d||!st.h||!nom||tel.length<8)return;
-
-  if(ocupado(st.d,st.h)){
-    q('err').textContent='Ese horario se acaba de ocupar. Elegí otro disponible.';
-    q('err').hidden=false;
-    st.h=null;
-    paint();
-    return;
-  }
-
-  guardando=true;
-  paint();
-
-  var slotKey=st.d+'_'+st.h.replace(':','');
-  var codigo4=generarCodigo4();
-  var nuevoTurno={
-    id:'T-'+Date.now().toString(36).toUpperCase(),
-    codigoCancelacion:codigo4,
-    slotKey:slotKey,
-    fecha:st.d,
-    hora:st.h,
-    nombre:nom,
-    telefono:tel,
-    vehiculo:st.v,
-    patente:pat,
-    creado:new Date().toISOString()
-  };
-
-  try{
-    if(db){
-      var turnoDocRef=doc(db,'artifacts',appId,'public','data','turnos_eltobi',slotKey);
-      await runTransaction(db,async function(transaction){
-        var docExistente=await transaction.get(turnoDocRef);
-        if(docExistente.exists()){
-          throw new Error('SLOT_OCUPADO');
-        }
-        transaction.set(turnoDocRef,Object.assign({},nuevoTurno,{serverCreatedAt:serverTimestamp()}));
-      });
-    }
-    reservas=reservas.filter(function(r){return !(r.fecha===nuevoTurno.fecha&&r.hora===nuevoTurno.hora)});
-    reservas.push(nuevoTurno);
-    guardarLocal();
-    if(misIds.indexOf(nuevoTurno.id)<0){
-      misIds.push(nuevoTurno.id);
-      guardarMisIds();
-    }
-    guardarDatosCliente(nuevoTurno.nombre,nuevoTurno.telefono,nuevoTurno.patente);
-    var vObj=VEH.filter(function(x){return x.k===nuevoTurno.vehiculo})[0];
-    var precioStr=fm(CONFIG.precios[nuevoTurno.vehiculo]);
-    var textoAviso='✅ *NUEVO TURNO RESERVADO*\n'
-      +'Lavadero El Tobi\n\n'
-      +'👤 *Cliente:* '+nuevoTurno.nombre+'\n'
-      +'📱 *WhatsApp cliente:* '+nuevoTurno.telefono+'\n'
-      +'🚘 *Vehículo:* '+vObj.n+(nuevoTurno.patente?' ('+nuevoTurno.patente+')':'')+'\n'
-      +'📅 *Día:* '+fechaLarga(nuevoTurno.fecha)+'\n'
-      +'⏰ *Hora:* '+nuevoTurno.hora+' hs\n'
-      +'💰 *Valor:* '+precioStr+'\n'
-      +'🔑 *Código para cancelar:* '+nuevoTurno.codigoCancelacion;
-
-    var waUrl='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(textoAviso);
-
-    q('ok').innerHTML='✅ <b>¡Turno confirmado!</b><br>'
-      +'<span style="font-weight:500">'+esc(nuevoTurno.nombre)+' · '+vObj.n+' · '+fechaLarga(nuevoTurno.fecha)+' a las '+nuevoTurno.hora+' hs.<br>'
-      +'Guardá tu código de 4 números por si necesitás cancelar:</span>'
-      +'<div class="pin-box">'+esc(nuevoTurno.codigoCancelacion)+'</div>'
-      +'<a class="lnk" href="'+waUrl+'" target="_blank" rel="noopener">📲 Guardar comprobante en WhatsApp</a>'
-      +'<button type="button" class="lnk lnk-cancel" data-cancel-id="'+esc(nuevoTurno.id)+'">❌ Cancelar este turno</button>';
-    q('ok').hidden=false;
-
-    st={v:null,d:null,h:null};
-    q('nom').value='';
-    q('pat').value='';
-    guardando=false;
-    paint();
-
-    try{window.open(waUrl,'_blank','noopener')}catch(e){window.location.href=waUrl}
-  }catch(err){
-    console.error('Error al reservar:',err);
-    guardando=false;
-    if(err&&err.message==='SLOT_OCUPADO'){
-      q('err').textContent='⚠️ ¡Justo en este segundo otro cliente reservó ese mismo horario! Elegí otro disponible.';
-      st.h=null;
-    }else{
-      q('err').textContent='No pudimos confirmar el turno. Revisá tu conexión e intentá de nuevo.';
-    }
-    q('err').hidden=false;
     paint();
   }
 }
@@ -592,7 +502,10 @@ function abrirModalCancelacion(id){
   q('cancelPin').value='';
   q('modalErr').hidden=true;
   q('modalInputWrap').hidden=false;
+  q('qrModalContent').hidden=true;
+  q('modalSi').hidden=false;
   q('modalSi').textContent='Liberar turno';
+  q('modalNo').textContent='Volver';
   q('modalCancel').hidden=false;
   setTimeout(function(){q('cancelPin').focus()},60);
 }
@@ -607,7 +520,9 @@ function abrirModalAdminReset(){
   q('modalErr').hidden=true;
   q('modalInputWrap').hidden=false;
   q('qrModalContent').hidden=true;
+  q('modalSi').hidden=false;
   q('modalSi').textContent='Borrar todo';
+  q('modalNo').textContent='Volver';
   q('modalCancel').hidden=false;
   setTimeout(function(){q('cancelPin').focus()},60);
 }
