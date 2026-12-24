@@ -431,6 +431,23 @@ footer a{color:var(--amarillo);font-weight:700;text-decoration:none}
 <!-- Modal general para código PIN de Admin (180396), QR o cancelación de turnos -->
 <div class="modal-bg" id="modalCancel" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
+    <h3 id="modalTitle">Cancelar turno</h3>
+    <p id="modalDesc"></p>
+    <div id="modalInputWrap">
+      <label class="l" id="modalLabelText" for="cancelPin" style="margin-top:0">Ingresá tu código de 4 números o los últimos 4 de tu celular:</label>
+      <input id="cancelPin" type="tel" inputmode="numeric" maxlength="6" placeholder="Ej: 1234" autocomplete="off">
+    </div>
+    <div id="qrModalContent" hidden style="text-align:center">
+      <div id="qrImgBox" style="background:#fff;padding:12px;border-radius:14px;display:inline-block;margin:8px auto"></div>
+      <a class="lnk" id="downloadQrBtn" href="#" download="qr-lavadero-el-tobi.png" style="display:block;margin-top:12px;background:var(--verde);color:#06331a;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:800">⬇️ Descargar imagen QR</a>
+    </div>
+    <div class="modal-err" id="modalErr" hidden></div>
+    <div class="modal-btns">
+      <button type="button" class="m-no" id="modalNo">Volver</button>
+      <button type="button" class="m-si" id="modalSi">Liberar turno</button>
+    </div>
+  </div>
+</div>
 <script>
 // Carga segura: garantiza que precios, vehículos, días y horarios se dibujen siempre al instante
 window.addEventListener('DOMContentLoaded', function() {
