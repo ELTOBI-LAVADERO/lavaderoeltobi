@@ -206,30 +206,123 @@ footer a{color:var(--amarillo);font-weight:700;text-decoration:none}
 <div class="wrap">
   <div class="header-top">
     <div class="mascot-box" aria-hidden="true">
-      <svg viewBox="0 0 180 160" width="100%" height="100%">
+      <svg viewBox="0 0 200 180" width="100%" height="100%">
+        <defs>
+          <!-- Degradados para el efecto brillante y 3D del autito -->
+          <linearGradient id="carBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ff4d4d"/>
+            <stop offset="45%" stop-color="#e8262b"/>
+            <stop offset="100%" stop-color="#9e0e13"/>
+          </linearGradient>
+          <linearGradient id="carRoofGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ff6b6b"/>
+            <stop offset="100%" stop-color="#c9181e"/>
+          </linearGradient>
+          <linearGradient id="windshieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e0f7ff"/>
+            <stop offset="40%" stop-color="#7ce0ff"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+          </linearGradient>
+          <linearGradient id="chromeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="50%" stop-color="#cbd5e1"/>
+            <stop offset="100%" stop-color="#64748b"/>
+          </linearGradient>
+          <radialGradient id="headlightGrad" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="60%" stop-color="#fef08a"/>
+            <stop offset="100%" stop-color="#ca8a04"/>
+          </radialGradient>
+          <linearGradient id="spongeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="100%" stop-color="#eab308"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Sombra en el piso y charquito de agua -->
+        <ellipse cx="100" cy="144" rx="70" ry="14" fill="rgba(5,41,90,0.45)"/>
+        <ellipse cx="100" cy="142" rx="58" ry="8" fill="rgba(0,180,255,0.28)"/>
+
+        <!-- Grupo del auto con animación de rebote -->
         <g class="anim-car">
-          <ellipse cx="90" cy="128" rx="58" ry="12" fill="rgba(5,41,90,0.45)"/>
-          <path d="M40 105 C40 82, 55 62, 90 62 C125 62, 140 82, 140 105 Z" fill="#e8262b" stroke="#05295a" stroke-width="5"/>
-          <path d="M55 82 C62 68, 118 68, 125 82 Z" fill="#8ee3ff" stroke="#05295a" stroke-width="4"/>
-          <rect x="34" y="98" width="112" height="22" rx="10" fill="#e8262b" stroke="#05295a" stroke-width="5"/>
-          <circle cx="52" cy="108" r="8" fill="#fff9c4" stroke="#05295a" stroke-width="3"/>
-          <circle cx="128" cy="108" r="8" fill="#fff9c4" stroke="#05295a" stroke-width="3"/>
-          <rect x="74" y="106" width="32" height="10" rx="4" fill="#fff" stroke="#05295a" stroke-width="2.5"/>
-          <rect x="44" y="116" width="22" height="16" rx="7" fill="#1e293b" stroke="#05295a" stroke-width="4"/>
-          <rect x="114" y="116" width="22" height="16" rx="7" fill="#1e293b" stroke="#05295a" stroke-width="4"/>
+          <!-- Ruedas con llanta cromada -->
+          <rect x="44" y="122" width="26" height="22" rx="9" fill="#0f172a" stroke="#05295a" stroke-width="3.5"/>
+          <circle cx="57" cy="133" r="6" fill="url(#chromeGrad)" stroke="#1e293b" stroke-width="1.5"/>
+          <rect x="130" y="122" width="26" height="22" rx="9" fill="#0f172a" stroke="#05295a" stroke-width="3.5"/>
+          <circle cx="143" cy="133" r="6" fill="url(#chromeGrad)" stroke="#1e293b" stroke-width="1.5"/>
+
+          <!-- Espejos retrovisores -->
+          <ellipse cx="42" cy="90" rx="8" ry="5.5" fill="url(#carBodyGrad)" stroke="#05295a" stroke-width="3"/>
+          <ellipse cx="158" cy="90" rx="8" ry="5.5" fill="url(#carBodyGrad)" stroke="#05295a" stroke-width="3"/>
+
+          <!-- Techo y cabina -->
+          <path d="M46 102 C48 68, 66 56, 100 56 C134 56, 152 68, 154 102 Z" fill="url(#carRoofGrad)" stroke="#05295a" stroke-width="4.5" stroke-linejoin="round"/>
+          <!-- Brillo superior en el techo -->
+          <path d="M68 62 C82 59, 118 59, 132 62" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- Parabrisas con reflejos -->
+          <path d="M56 92 C60 70, 72 64, 100 64 C128 64, 140 70, 144 92 Z" fill="url(#windshieldGrad)" stroke="#05295a" stroke-width="3.5"/>
+          <path d="M66 86 L78 68 M75 88 L88 68" stroke="rgba(255,255,255,0.65)" stroke-width="3.5" stroke-linecap="round"/>
+
+          <!-- Carrocería frontal redondeada -->
+          <path d="M36 104 C36 90, 50 86, 100 86 C150 86, 164 90, 164 104 L164 122 C164 130, 156 134, 146 134 L54 134 C44 134, 36 130, 36 122 Z" fill="url(#carBodyGrad)" stroke="#05295a" stroke-width="4.5"/>
+
+          <!-- Curva de brillo en el capó -->
+          <path d="M52 93 C75 89, 125 89, 148 93" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- Faros grandes tipo ojitos alegres con brillo -->
+          <circle cx="58" cy="108" r="12" fill="url(#chromeGrad)" stroke="#05295a" stroke-width="3"/>
+          <circle cx="58" cy="108" r="8.5" fill="url(#headlightGrad)"/>
+          <circle cx="55" cy="105" r="3" fill="#ffffff"/>
+          <circle cx="142" cy="108" r="12" fill="url(#chromeGrad)" stroke="#05295a" stroke-width="3"/>
+          <circle cx="142" cy="108" r="8.5" fill="url(#headlightGrad)"/>
+          <circle cx="139" cy="105" r="3" fill="#ffffff"/>
+
+          <!-- Sonrisa / Parrilla cromada simpática -->
+          <path d="M78 112 Q100 124 122 112" fill="#1e293b" stroke="url(#chromeGrad)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M84 115 Q100 121 116 115" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+
+          <!-- Paragolpes cromado con topes -->
+          <rect x="33" y="122" width="134" height="10" rx="5" fill="url(#chromeGrad)" stroke="#05295a" stroke-width="3"/>
+          <rect x="64" y="119" width="8" height="14" rx="3" fill="url(#chromeGrad)" stroke="#05295a" stroke-width="2"/>
+          <rect x="128" y="119" width="8" height="14" rx="3" fill="url(#chromeGrad)" stroke="#05295a" stroke-width="2"/>
+
+          <!-- Espuma blanca sobre el parabrisas y capó -->
+          <g fill="#ffffff" stroke="#bae6fd" stroke-width="1.5">
+            <circle cx="72" cy="62" r="7"/>
+            <circle cx="82" cy="57" r="9"/>
+            <circle cx="94" cy="59" r="7.5"/>
+            <circle cx="106" cy="57" r="8"/>
+            <circle cx="118" cy="61" r="6.5"/>
+            <circle cx="62" cy="96" r="5"/>
+            <circle cx="132" cy="94" r="6"/>
+            <circle cx="141" cy="97" r="4.5"/>
+          </g>
         </g>
+
+        <!-- Manguera con chorro de agua animado -->
         <g class="anim-hose">
-          <path d="M10 120 Q20 75 42 68" fill="none" stroke="#f9e11b" stroke-width="7" stroke-linecap="round"/>
-          <path class="anim-water" d="M42 68 Q68 50 96 66" fill="none" stroke="#00e5ff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M8 128 Q16 74 42 64" fill="none" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/>
+          <path d="M8 128 Q16 74 42 64" fill="none" stroke="#f9e11b" stroke-width="5.5" stroke-linecap="round"/>
+          <rect x="36" y="57" width="12" height="8" rx="2" transform="rotate(-18 42 61)" fill="url(#chromeGrad)" stroke="#05295a" stroke-width="2"/>
+          <path class="anim-water" d="M46 60 Q72 44 100 58" fill="none" stroke="#7ce0ff" stroke-width="5" stroke-linecap="round"/>
+          <path class="anim-water" d="M46 63 Q70 54 92 68" fill="none" stroke="#e0f7ff" stroke-width="3" stroke-linecap="round"/>
         </g>
+
+        <!-- Esponja amarilla frotando -->
         <g class="anim-sponge">
-          <rect x="118" y="48" width="32" height="22" rx="6" fill="#f9e11b" stroke="#05295a" stroke-width="3.5"/>
-          <circle cx="128" cy="56" r="2.5" fill="#d6a800"/>
-          <circle cx="140" cy="61" r="2.5" fill="#d6a800"/>
+          <rect x="122" y="42" width="36" height="24" rx="7" fill="url(#spongeGrad)" stroke="#05295a" stroke-width="3.5" transform="rotate(-12 140 54)"/>
+          <circle cx="132" cy="50" r="2.5" fill="#ca8a04"/>
+          <circle cx="144" cy="48" r="2" fill="#ca8a04"/>
+          <circle cx="140" cy="57" r="2.5" fill="#ca8a04"/>
+          <circle cx="150" cy="55" r="1.8" fill="#ca8a04"/>
         </g>
-        <circle class="b1" cx="72" cy="60" r="8" fill="#fff" opacity="0.85"/>
-        <circle class="b2" cx="105" cy="52" r="10" fill="#e0f7ff" opacity="0.9"/>
-        <circle class="b3" cx="90" cy="46" r="7" fill="#fff" opacity="0.85"/>
+
+        <!-- Burbujas flotando y destello de limpieza -->
+        <circle class="b1" cx="62" cy="50" r="7" fill="rgba(224,247,255,0.85)" stroke="#fff" stroke-width="1.5"/>
+        <circle class="b2" cx="106" cy="42" r="9.5" fill="rgba(224,247,255,0.85)" stroke="#fff" stroke-width="1.5"/>
+        <circle class="b3" cx="158" cy="48" r="6.5" fill="rgba(224,247,255,0.85)" stroke="#fff" stroke-width="1.5"/>
+        <path d="M52 102 L54 96 L56 102 L62 104 L56 106 L54 112 L52 106 L46 104 Z" fill="#ffffff" opacity="0.9"/>
       </svg>
     </div>
 
@@ -444,6 +537,255 @@ function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 function mins(t){var p=t.split(':');return +p[0]*60+ +p[1]}
 function digits(s){return String(s||'').replace(/\D/g,'')}
 function generarCodigo4(){return String(Math.floor(1000+Math.random()*9000))}
+
+function fechaLarga(s){
+  var d=parse(s);
+  var nombreDia=DIAS[d.getDay()];
+  return nombreDia.charAt(0).toUpperCase()+nombreDia.slice(1)+' '+d.getDate()+'/'+(d.getMonth()+1);
+}
+function estrellas(n){
+  var s='';
+  for(var i=1;i<=5;i++)s+=(i<=n?'★':'☆');
+  return s;
+}
+function horasDelDia(s){
+  var d=parse(s),dow=d.getDay();
+  if(dow===0)return {manana:[],tarde:[]};
+  if(dow===6)return {manana:CONFIG.turnos.sabadoManana,tarde:CONFIG.turnos.sabadoTarde};
+  return {manana:[],tarde:CONFIG.turnos.lunVie};
+}
+function turnoEn(fecha,hora){
+  for(var i=0;i<reservas.length;i++){
+    if(reservas[i].fecha===fecha&&reservas[i].hora===hora)return reservas[i];
+  }
+  return null;
+}
+function yaPaso(fecha,hora){
+  var ahora=new Date();
+  var hoy=ymd(ahora);
+  if(fecha<hoy)return true;
+  if(fecha>hoy)return false;
+  var nowMin=ahora.getHours()*60+ahora.getMinutes();
+  return mins(hora)<=nowMin+CONFIG.anticipacionMin;
+}
+function diasDisponibles(){
+  var lista=[],ahora=new Date();
+  for(var i=0;lista.length<CONFIG.diasAMostrar&&i<21;i++){
+    var d=new Date(ahora.getFullYear(),ahora.getMonth(),ahora.getDate()+i);
+    if(d.getDay()===0)continue; // Domingos cerrado
+    var s=ymd(d);
+    var hd=horasDelDia(s);
+    var todas=hd.manana.concat(hd.tarde);
+    var libres=todas.filter(function(h){return !yaPaso(s,h)&&!turnoEn(s,h)}).length;
+    lista.push({s:s,d:d,libres:libres});
+  }
+  return lista;
+}
+
+function paintPrecios(){
+  q('precios').innerHTML=VEH.map(function(v){
+    return '<div class="precio"><span class="ic">'+v.e+'</span><span class="nm">'+v.n+'</span><span class="pr">'+fm(CONFIG.precios[v.k])+'</span></div>';
+  }).join('');
+}
+
+function paintMisTurnos(){
+  var esAdmin=!q('adminBar').hidden;
+  var lista=esAdmin?reservas.slice():reservas.filter(function(r){return misIds.indexOf(r.id)!==-1});
+  lista.sort(function(a,b){return (a.fecha+a.hora).localeCompare(b.fecha+b.hora)});
+  q('adminCount').textContent=String(reservas.length);
+
+  if(!lista.length){
+    q('misBanner').hidden=true;
+    return;
+  }
+  q('misBanner').hidden=false;
+  q('misturnos').innerHTML=lista.map(function(t){
+    var vObj=VEH.filter(function(x){return x.k===t.vehiculo})[0]||{n:'Vehículo',e:'🚗'};
+    var telLimpio=digits(t.telefono);
+    if(telLimpio&&telLimpio.length===10&&!telLimpio.startsWith('54'))telLimpio='549'+telLimpio;
+    var msgRec='Hola '+t.nombre+', te recuerdo tu turno de *'+fechaLarga(t.fecha)+' a las '+t.hora+' hs* en *Lavadero El Tobi* (Francia 627). ¡Te esperamos!';
+    var linkRec=telLimpio?'https://wa.me/'+telLimpio+'?text='+encodeURIComponent(msgRec):'#';
+    var btnRec=esAdmin&&telLimpio?'<a class="btn-recordar" href="'+linkRec+'" target="_blank" rel="noopener">📲 Recordar</a>':'';
+
+    return '<div class="turno-item">'
+      +'<div class="turno-info">'
+      +'<b>'+vObj.e+' '+esc(fechaLarga(t.fecha))+' · '+esc(t.hora)+' hs</b>'
+      +'<span>'+esc(t.nombre)+(t.patente?' · '+esc(t.patente):'')+'</span>'
+      +(t.codigoCancelacion?'<span class="turno-pin">Código: '+esc(t.codigoCancelacion)+'</span>':'')
+      +'</div>'
+      +'<div class="turno-acciones">'+btnRec+'<button type="button" class="btn-cancel" data-cancel-id="'+esc(t.id)+'">Cancelar</button></div>'
+      +'</div>';
+  }).join('');
+}
+
+function paint(){
+  paintPrecios();
+  paintMisTurnos();
+
+  // Paso 1: Vehículos
+  q('veh').innerHTML=VEH.map(function(v){
+    return '<button type="button" class="opt" data-v="'+v.k+'" aria-pressed="'+(st.v===v.k)+'"><span class="e">'+v.e+'</span>'+v.n+'<small>'+fm(CONFIG.precios[v.k])+'</small></button>';
+  }).join('');
+
+  // Paso 2: Días
+  var dias=diasDisponibles();
+  q('dias').innerHTML=dias.map(function(item){
+    var lbl=item.libres>0?(item.libres+' libre'+(item.libres===1?'':'s')):'Lleno';
+    return '<button type="button" class="opt" data-d="'+item.s+'" aria-pressed="'+(st.d===item.s)+'" '+(item.libres===0?'disabled':'')+'>'
+      +CORTO[item.d.getDay()]+' '+item.d.getDate()+'/'+(item.d.getMonth()+1)
+      +'<small>'+lbl+'</small></button>';
+  }).join('');
+
+  // Paso 3: Horarios
+  if(!st.d){
+    q('horas').innerHTML='<div class="sub">Primero elegí un día arriba.</div>';
+    q('leyenda').hidden=true;
+  }else{
+    var hd=horasDelDia(st.d);
+    var html='';
+    function renderFranja(titulo,arr){
+      if(!arr.length)return '';
+      var botones=arr.map(function(h){
+        var occ=turnoEn(st.d,h);
+        var pasado=yaPaso(st.d,h);
+        if(occ){
+          return '<button type="button" class="opt ocupado" data-occ-h="'+h+'" title="Tocar para cancelar este turno con código"><span>'+h+'</span><small>Ocupado</small></button>';
+        }
+        if(pasado){
+          return '<button type="button" class="opt" disabled><span>'+h+'</span><small>Pasó</small></button>';
+        }
+        return '<button type="button" class="opt libre" data-h="'+h+'" aria-pressed="'+(st.h===h)+'">'+h+'<small>Libre</small></button>';
+      }).join('');
+      return '<div class="franja">'+titulo+'</div><div class="grid3">'+botones+'</div>';
+    }
+    html+=renderFranja('Mañana',hd.manana)+renderFranja('Tarde',hd.tarde);
+    q('horas').innerHTML=html;
+    q('leyenda').hidden=false;
+  }
+
+  // Resumen y validación
+  var nom=q('nom').value.trim();
+  var tel=digits(q('tel').value);
+  var faltan=[];
+  if(!st.v)faltan.push('elegí tu vehículo');
+  if(!st.d)faltan.push('elegí el día');
+  if(!st.h)faltan.push('elegí el horario');
+  if(nom.length<2)faltan.push('escribí tu nombre');
+  if(tel.length<8)faltan.push('escribí tu WhatsApp');
+
+  if(st.v&&st.d&&st.h){
+    var vObj=VEH.filter(function(x){return x.k===st.v})[0];
+    q('resumen').innerHTML='<b>Resumen:</b> '+vObj.n+' ('+fm(CONFIG.precios[st.v])+') · '+fechaLarga(st.d)+' a las <b>'+st.h+' hs</b>.';
+  }else{
+    q('resumen').innerHTML='Elegí vehículo, día y horario para ver el resumen de tu turno.';
+  }
+
+  q('go').disabled=guardando||faltan.length>0;
+  q('falta').textContent=faltan.length?('Falta: '+faltan.join(', ')+'.'):'';
+  q('aviso').textContent=nubeActiva?'Al confirmar se reserva al instante y se abre WhatsApp.':'Se guarda tu turno y se abre WhatsApp para confirmar.';
+}
+
+function paintOp(){
+  if(CONFIG.opiniones.length){
+    q('oplista').innerHTML=CONFIG.opiniones.map(function(o){
+      return '<div class="rev"><div class="stars">'+estrellas(o.stars)+'</div><q>'+esc(o.txt)+'</q><div class="sub">— '+esc(o.nom)+'</div></div>';
+    }).join('');
+  }else{
+    q('oplista').innerHTML='<div class="sub" style="text-align:center">Todavía no hay opiniones publicadas. ¡Sé el primero en dejar la tuya!</div>';
+  }
+  var sb='';
+  for(var i=1;i<=5;i++){
+    sb+='<button type="button" data-star="'+i+'" aria-pressed="'+(rv.stars>=i)+'" aria-label="'+i+' estrellas">★</button>';
+  }
+  q('starsel').innerHTML=sb;
+  q('opgo').disabled=!(rv.stars>0&&q('opok').checked);
+}
+
+async function confirmarReservaAutomatica(){
+  if(guardando||q('web').value.trim())return;
+  var nom=q('nom').value.trim();
+  var telRaw=q('tel').value.trim();
+  var pat=q('pat').value.trim().toUpperCase();
+  if(!st.v||!st.d||!st.h||nom.length<2||digits(telRaw).length<8)return;
+
+  guardando=true;
+  q('err').hidden=true;
+  q('ok').hidden=true;
+  q('go').disabled=true;
+  q('go').textContent='Reservando tu turno…';
+
+  var slotKey=st.d+'_'+st.h.replace(':','');
+  var pin=generarCodigo4();
+  var id='t_'+Date.now()+'_'+Math.floor(Math.random()*1000);
+  var nuevoTurno={
+    id:id,
+    slotKey:slotKey,
+    vehiculo:st.v,
+    fecha:st.d,
+    hora:st.h,
+    nombre:nom,
+    telefono:telRaw,
+    patente:pat,
+    codigoCancelacion:pin,
+    creadoEn:new Date().toISOString()
+  };
+
+  try{
+    if(db){
+      var ref=doc(db,'artifacts',appId,'public','data','turnos_eltobi',slotKey);
+      await runTransaction(db,async function(tx){
+        var snap=await tx.get(ref);
+        if(snap.exists())throw new Error('OCUPADO');
+        tx.set(ref,Object.assign({},nuevoTurno,{createdAt:serverTimestamp()}));
+      });
+    }else if(turnoEn(st.d,st.h)){
+      throw new Error('OCUPADO');
+    }
+
+    guardarDatosCliente(nom,telRaw,pat);
+    if(!db)reservas.push(nuevoTurno);
+    misIds.push(id);
+    guardarLocal();
+    guardarMisIds();
+
+    var vObj=VEH.filter(function(x){return x.k===st.v})[0];
+    var msg='✅ *NUEVO TURNO RESERVADO*\n'
+      +'Lavadero El Tobi\n\n'
+      +'👤 *Cliente:* '+nom+'\n'
+      +'📱 *WhatsApp:* '+telRaw+'\n'
+      +'🚘 *Vehículo:* '+vObj.n+(pat?' ('+pat+')':'')+'\n'
+      +'💲 *Precio:* '+fm(CONFIG.precios[st.v])+'\n'
+      +'📅 *Día:* '+fechaLarga(st.d)+'\n'
+      +'⏰ *Hora:* '+st.h+' hs\n'
+      +'🔑 *Código para cancelar:* '+pin;
+    var waUrl='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(msg);
+
+    q('ok').innerHTML='✅ <b>¡Turno confirmado!</b><br>'
+      +'Te esperamos el <b>'+esc(fechaLarga(st.d))+' a las '+esc(st.h)+' hs</b> en Francia 627.'
+      +'<div class="pin-box">'+pin+'</div>'
+      +'<div style="font-size:13px;text-align:center">Guardá este código por si necesitás cancelar.</div>'
+      +'<a class="lnk" href="'+waUrl+'" target="_blank" rel="noopener">📲 Enviar comprobante por WhatsApp</a>';
+    q('ok').hidden=false;
+
+    st.h=null;
+    paint();
+    try{window.open(waUrl,'_blank','noopener')}catch(e){window.location.href=waUrl}
+  }catch(err){
+    console.error('Error al reservar:',err);
+    if(err&&err.message==='OCUPADO'){
+      q('err').textContent='⚠️ ¡Justo en este segundo otro cliente reservó ese mismo horario! Elegí otro disponible.';
+    }else if(err&&err.code==='permission-denied'){
+      q('err').textContent='No se pudo guardar en la nube por permisos de Firebase. Revisá las reglas de Firestore.';
+    }else{
+      q('err').textContent='No se pudo confirmar el turno. Intentá nuevamente.';
+    }
+    q('err').hidden=false;
+  }finally{
+    guardando=false;
+    q('go').textContent='Confirmar turno automáticamente';
+    paint();
+  }
+}
 
 async function iniciarNube(){
   try{
